@@ -1,4 +1,17 @@
 ---
+- name: Use distro-native Valkey on RHEL 10 and later.
+  set_fact:
+    redis_package: valkey
+    redis_daemon: valkey
+    redis_conf_path: /etc/valkey/valkey.conf
+    redis_logfile: /var/log/valkey/valkey.log
+    redis_dbdir: /var/lib/valkey
+    redis_pidfile: /run/valkey/valkey.pid
+    redis_enablerepo: ""
+  when:
+    - ansible_facts.distribution != 'Fedora'
+    - ansible_facts.distribution_major_version | int >= 10
+
 - name: Ensure Redis is installed.
   package:
     name: "{{ redis_package }}"
