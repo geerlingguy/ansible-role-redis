@@ -12,12 +12,16 @@ galaxy_info:
     - name: Fedora
       versions:
         - all
+    - name: RedHat
+      versions:
+        - 10
     - name: Debian
       versions:
         - all
     - name: Ubuntu
       versions:
         - all
+        - resolute
     - name: Archlinux
       versions:
         - all
